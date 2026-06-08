@@ -58,7 +58,13 @@ def run_etl():
         'Total', 'Menores_1', 'De_1_a_4', 'De_5_a_14', 'De_15_a_64', 'De_65_y_mas',
         'fecha', 'NombreRegion', 'NombreComuna', 'GLOSATIPOESTABLECIMIENTO'
     ]
-    df_final = df_filtrado[columnas_interes]
+    
+    # Corrección 1. Agregar .copy() para poder modificar la columna sin alertas de Pandas
+    df_final = df_filtrado[columnas_interes].copy()
+    
+    # Corrección 2. Forzar a Pandas a leer la fecha en formato chileno (Día/Mes/Año)
+    print("Estandarizando el formato de fechas...")
+    df_final['fecha'] = pd.to_datetime(df_final['fecha'], format='%d/%m/%Y')
     
     print(f"Transformación lista. Total registros a cargar: {len(df_final)}")
 
